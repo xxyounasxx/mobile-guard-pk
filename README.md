@@ -37,3 +37,6 @@ Separate new/used comparison for the iPhone 15 family, official WeBOC/PSW lookup
 
 ## V3.0 — 1 Dec 2026
 896 catalog records (39 new Apple valuation variants, 62 used commercial valuations, 323 historical 2023 valuations, 472 model-only names). Brand and keyword search, separate new/used USD values, editable exchange-rate assumption, estimated passport/CNIC filer/non-filer amounts, official source links and PSID workflow. Historical and commercial figures are not guaranteed personal assessments. Model-only entries deliberately have no invented price. Estimates use published third-party FY 2026-27 slab assumptions, not an official API; actual PSID may differ. Full official PDFs and third-party extended lookup are linked. Browser and Netlify deployment remain to be checked.
+
+## V4.0 — 2026-12-01
+Preserves 896 catalog records. Adds paginated search, type filter, same-model matching, additional charge scenarios, local dual IMEI validation, screenshot preview and native browser OCR where supported, PSID validity estimate, screen and speaker tests, connectivity information, bilingual guide, export and print. No universal OCR, official live tax API, or direct hardware diagnostics. 14 core/data/static checks passed in-session, including full JS syntax. Run node test.cjs for syntax validation. Browser/device and Netlify tests not performed.

@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');const html=fs.readFileSync('index.html','utf8');new vm.Script(html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>')));console.log('Application JS syntax OK');
