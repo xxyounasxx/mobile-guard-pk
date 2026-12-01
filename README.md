@@ -34,3 +34,6 @@ Added after-120-day guidance, dated third-party iPhone 15 family tax estimates, 
 
 ## V2.2
 Separate new/used comparison for the iPhone 15 family, official WeBOC/PSW lookup links, official valuation documents and manually entered PSID amount. Government lookup is external and no live tax API is available. Third-party estimates are conditional and use different assumptions.
+
+## V3.0 — 1 Dec 2026
+896 catalog records (39 new Apple valuation variants, 62 used commercial valuations, 323 historical 2023 valuations, 472 model-only names). Brand and keyword search, separate new/used USD values, editable exchange-rate assumption, estimated passport/CNIC filer/non-filer amounts, official source links and PSID workflow. Historical and commercial figures are not guaranteed personal assessments. Model-only entries deliberately have no invented price. Estimates use published third-party FY 2026-27 slab assumptions, not an official API; actual PSID may differ. Full official PDFs and third-party extended lookup are linked. Browser and Netlify deployment remain to be checked.
