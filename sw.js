@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='mobile-guard-v5-release-1';
+const CACHE='mobile-guard-v5-release-2';
 const ROOT=new URL('./',self.location.href).href;
 const HOME=new URL('index.html',ROOT).href;
 const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js'].map(p=>new URL(p,ROOT).href);

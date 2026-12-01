@@ -21,10 +21,10 @@ Upload the contents of this folder (index.html, manifest.json, sw.js and icons) 
 - Local storage contains saved name/date/mode and language preference. IMEI and SMS are not persisted by app code. SMS handoff goes to the phone messaging app when requested. No government affiliation.
 
 Official references (checked 2026-12-01):
-https://fbr.gov.pk/mobile-devices-regularization-dirbs/51149/131261
-https://www.tipp.gov.pk/site/display/153
-https://www.fbr.gov.pk/fbr-to-facilitate-temporary-registration-of-overseas-pakistanis--foreigners--by-collaborating-with-/173441
-https://dirbs.pta.gov.pk/drs/auth/login
+https://fbr.gov.pk
+https://pta.gov.pk
+https://fbr.gov.pk
+https://pta.gov.pk
 
 V2 includes a privacy/data reset control, install guidance, SMS report copying, safer date validation, and deployment configuration.
 
@@ -49,3 +49,6 @@ Project: mobile-guard-pk; production branch: main; root: repository root. Build 
 
 ## V5.0 — Phone Inspection Lab
 Fourteen manually rated checks: hardware consistency, display colors, touch grid, multi-touch, stereo, call earpiece, microphone, front/rear camera, torch, vibration, tilt, charging and download/HTTP latency. Hardware signals never prove authenticity. Media requests need secure context, permission and supported APIs; earpiece is manual, iOS may not expose battery/vibration/torch, and denied/unsupported tests are not automatic failures. All media stays local; tracks and listeners stop when leaving the lab or page. Report is a self-reported PNG, not a PTA or authenticity certificate. Coverage and score are separate. Build produces a random 1 MiB speed payload (not cached offline) and copies Cloudflare/Netlify headers. Run node test.cjs then node build-cloudflare.cjs. Cloudflare auto deploy uses existing command. Netlify build configuration uses same dist folder. Catalog unchanged; existing PTA calculations are estimates.
+
+## V5.0 link maintenance (5.0-r2)
+Government service links open official homepages: https://pta.gov.pk, https://fbr.gov.pk, https://weboc.gov.pk and https://psw.gov.pk. Find the relevant service there; FBR ruling numbers remain visible for reference. Urdu and English fallback instructions distinguish USSD permanent registration from temporary approval. Third-party sources remain unofficial. External uptime is outside the app's control; PTA and WeBOC timed out during remote verification. All HTML external links use noopener noreferrer. Inspection Lab and catalog unchanged.

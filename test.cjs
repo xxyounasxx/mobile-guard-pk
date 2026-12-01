@@ -15,3 +15,9 @@ assert.ok(mg5SafeModel('Phone 123456789012345').includes('[redacted]'));
 assert.ok(html.includes('BY: XYOUNASX · V5.0'));assert.ok(html.includes('id="tax"'));
 const cat=JSON.parse(html.match(/const catalog=(\{.*?\});\n/s)[1]);assert.equal(cat.records.length,896);
 console.log('V5 syntax, core calculations and catalog checks passed');
+
+const external=[...html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/g)];
+assert.ok(external.length>0);
+for(const a of external){assert.ok(a[0].includes('target="_blank"'));assert.ok(a[0].includes('rel="noopener noreferrer"'));if(/\.gov\.pk(?:\/|$)/.test(a[1]))assert.ok(['https://pta.gov.pk','https://fbr.gov.pk','https://weboc.gov.pk','https://psw.gov.pk'].includes(a[1]));}
+assert.ok(html.includes('اگر سرکاری ویب سائٹ عارضی طور پر بند ہو تو مقامی سم سے *8484# ڈائل کر کے بھی رجسٹریشن کی جا سکتی ہے۔'));
+console.log('External links and helper note checks passed');
