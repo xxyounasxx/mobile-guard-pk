@@ -82,5 +82,5 @@ function updateNetwork(){$('netState').textContent=navigator.onLine?t('آن لا
 window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);
 const prevLang4=setLang;setLang=function(l){prevLang4(l);document.querySelectorAll('[data-v4]').forEach(e=>e.textContent=(l==='en'?v4En:v4Ur)[e.dataset.v4]);updateNetwork();if(!$('estimateResult').hidden)permanentEstimate();};
 
-setLang(get('mgp-lang','ur')==='en'?'en':'ur');show('verify');if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+setLang(get('mgp-lang','ur')==='en'?'en':'ur');show('verify');if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>

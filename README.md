@@ -40,3 +40,6 @@ Separate new/used comparison for the iPhone 15 family, official WeBOC/PSW lookup
 
 ## V4.0 — 2026-12-01
 Preserves 896 catalog records. Adds paginated search, type filter, same-model matching, additional charge scenarios, local dual IMEI validation, screenshot preview and native browser OCR where supported, PSID validity estimate, screen and speaker tests, connectivity information, bilingual guide, export and print. No universal OCR, official live tax API, or direct hardware diagnostics. 14 core/data/static checks passed in-session, including full JS syntax. Run node test.cjs for syntax validation. Browser/device and Netlify tests not performed.
+
+## V4 deployment cache correction
+Network-first HTML and service worker updates bypass HTTP cache; only validated V4 HTML is cached for offline use. /version.json exposes the deployed build. Netlify must publish the main branch for these changes to take effect.
