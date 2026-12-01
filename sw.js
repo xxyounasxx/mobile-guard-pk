@@ -1,41 +1,20 @@
 'use strict';
-const CACHE='mobile-guard-v4-release-2';
+const CACHE='mobile-guard-v5-release-1';
 const ROOT=new URL('./',self.location.href).href;
 const HOME=new URL('index.html',ROOT).href;
-const ASSETS=['manifest.json','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
-async function isApp(response){
- if(!response||!response.ok||!response.headers.get('content-type')?.includes('text/html'))return false;
- const html=await response.clone().text();
- return html.includes('BY: XYOUNASX · V4.0')&&html.includes('id="diagnostics"');
-}
+const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js'].map(p=>new URL(p,ROOT).href);
+async function isApp(response){return !!(response&&response.ok&&response.headers.get('content-type')?.includes('text/html')&&(await response.clone().text()).includes('BY: XYOUNASX · V5.0'));}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(HOME,{cache:'reload'});
- if(!await isApp(response))throw Error('V4 application not available');
- const cache=await caches.open(CACHE);
- await cache.put(HOME,response);
- await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));
- await self.skipWaiting();
+ if(!await isApp(response))throw Error('V5 application not available');
+ const c=await caches.open(CACHE);await c.put(HOME,response);await c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting();
 })()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('mobile-guard-')&&key!==CACHE)await caches.delete(key);
- await self.clients.claim();
-})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('mobile-guard-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{
- const request=event.request;
- if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
- const url=new URL(request.url);
- if(request.mode==='navigate'&&(url.pathname===new URL(ROOT).pathname||url.pathname===new URL(HOME).pathname)){
-  event.respondWith((async()=>{
-   try{
-    const response=await fetch(request,{cache:'no-store'});
-    if(await isApp(response)){const cache=await caches.open(CACHE);await cache.put(HOME,response.clone());}
-    return response;
-   }catch{
-    const saved=await caches.match(HOME,{cacheName:CACHE});
-    return saved||new Response('Offline. Open Mobile Guard Pakistan while connected first.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
-   }
-  })());
- }else if(ASSETS.includes(request.url)){
-  event.respondWith((async()=>await caches.match(request,{cacheName:CACHE})||await fetch(request))());
- }
+ const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;
+ if(url.pathname.endsWith('/version.json')||url.pathname.endsWith('/speed-v5.bin'))return;
+ if(req.mode==='navigate'&&(url.pathname===new URL(ROOT).pathname||url.pathname===new URL(HOME).pathname)){event.respondWith((async()=>{
+  try{const response=await fetch(req,{cache:'no-store'});if(response.ok)return response;throw Error('HTTP');}
+  catch{const saved=await caches.match(HOME,{cacheName:CACHE});return saved||new Response('Offline: connect once to install Mobile Guard Pakistan.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+ })());}else if(ASSETS.includes(req.url)){event.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(req,{cache:'no-store'});if(!r.ok)throw Error('HTTP');await c.put(req,r.clone());return r;}catch{return await c.match(req)||new Response('Offline asset unavailable',{status:503});}})());}
 });

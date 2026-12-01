@@ -1,6 +1,6 @@
 {
-  "version": "4.0",
-  "release": "4.0-r2",
+  "version": "5.0",
+  "release": "5.0-r1",
   "catalogRecords": 896,
-  "buildDate": "2026-12-01"
+  "inspectionTests": 14
 }

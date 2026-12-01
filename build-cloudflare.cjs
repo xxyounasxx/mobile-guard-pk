@@ -1,13 +1,9 @@
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
-const root = __dirname;
-const out = path.join(root, 'dist');
-const files = ['index.html','sw.js','manifest.json','icon-192.png','icon-512.png','version.json'];
-for (const name of files) {
-  if (!fs.statSync(path.join(root,name)).isFile()) throw new Error('Missing asset: '+name);
-}
-fs.rmSync(out,{recursive:true,force:true});
-fs.mkdirSync(out,{recursive:true});
-for (const name of files) fs.copyFileSync(path.join(root,name),path.join(out,name));
-console.log('Cloudflare static assets ready: '+files.join(', '));
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=__dirname,out=path.join(root,'dist');
+const files=['index.html','sw.js','manifest.json','icon-192.png','icon-512.png','version.json','lab-v5.css','lab-core-v5.js','lab-v5.js','_headers'];
+for(const file of files)if(!fs.statSync(path.join(root,file)).isFile())throw Error('Missing asset: '+file);
+fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file));
+fs.writeFileSync(path.join(out,'speed-v5.bin'),crypto.randomBytes(1048576));
+console.log('Mobile Guard Pakistan V5.0: '+files.length+' app assets + 1 MiB speed payload');

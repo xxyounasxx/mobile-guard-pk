@@ -46,3 +46,6 @@ Network-first HTML and service worker updates bypass HTTP cache; only validated 
 
 ## Cloudflare Workers static hosting
 Project: mobile-guard-pk; production branch: main; root: repository root. Build command: node build-cloudflare.cjs. Deploy command: npx wrangler deploy. The build copies only the six public assets into dist. Netlify remains supported independently.
+
+## V5.0 — Phone Inspection Lab
+Fourteen manually rated checks: hardware consistency, display colors, touch grid, multi-touch, stereo, call earpiece, microphone, front/rear camera, torch, vibration, tilt, charging and download/HTTP latency. Hardware signals never prove authenticity. Media requests need secure context, permission and supported APIs; earpiece is manual, iOS may not expose battery/vibration/torch, and denied/unsupported tests are not automatic failures. All media stays local; tracks and listeners stop when leaving the lab or page. Report is a self-reported PNG, not a PTA or authenticity certificate. Coverage and score are separate. Build produces a random 1 MiB speed payload (not cached offline) and copies Cloudflare/Netlify headers. Run node test.cjs then node build-cloudflare.cjs. Cloudflare auto deploy uses existing command. Netlify build configuration uses same dist folder. Catalog unchanged; existing PTA calculations are estimates.
