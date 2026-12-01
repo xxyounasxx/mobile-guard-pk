@@ -12,7 +12,7 @@ assert.equal(mg5Signals('apple','Android','Linux','Mali-G78').length,2);
 assert.deepEqual(mg5Signals('apple','iPhone','iPhone','Apple GPU'),[]);
 assert.equal(mg5Rate(1000000,1000),8);assert.equal(mg5Rate(0,1000),null);
 assert.ok(mg5SafeModel('Phone 123456789012345').includes('[redacted]'));
-assert.ok(html.includes('BY: XYOUNASX · V7.0'));assert.ok(html.includes('id="tax"'));
+assert.ok(html.includes('BY: XYOUNASX · V7.0-R3</small>'));assert.ok(html.includes('id="tax"'));
 const cat=JSON.parse(html.match(/const catalog=(\{.*?\});\n/s)[1]);assert.equal(cat.records.length,896);
 console.log('V5 syntax, core calculations and catalog checks passed');
 
@@ -73,3 +73,6 @@ for(const m of home.matchAll(/\bby\('([A-Za-z][A-Za-z0-9]+)'\)/g))assert.ok(ids.
 console.log('V7 R2 home navigation, search, share, accessibility and layout checks passed');
 
 const pwa=require('./pwa-audit.cjs');console.log('PWA release checks:',pwa.audit(__dirname));
+
+assert.ok(html.includes('Mobile Guard Pakistan · V7.0-R3 · BY: XYOUNASX'));
+assert.ok(fs.readFileSync('sw.js','utf8').includes("CACHE='mobile-guard-'+RELEASE+'-display2'"));

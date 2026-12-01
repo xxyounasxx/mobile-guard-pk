@@ -1,5 +1,5 @@
 'use strict';
-const RELEASE='7.0-r3', CACHE='mobile-guard-'+RELEASE;
+const RELEASE='7.0-r3', CACHE='mobile-guard-'+RELEASE+'-display2';
 const ROOT=new URL('/',self.location.origin).href;
 const HOME=ROOT, PRIVACY=new URL('/privacy/',ROOT).href;
 const ASSETS=['manifest.json','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css','home-v7-r2.css','home-v7-r2.js'].map(p=>new URL(p,ROOT).href);
