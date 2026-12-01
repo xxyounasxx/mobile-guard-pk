@@ -1,6 +1,6 @@
 {
-  "version": "7.0",
-  "release": "7.0-r3",
+  "version": "8.0",
+  "release": "8.0-r1",
   "catalogRecords": 896,
   "inspectionTests": 14,
   "riskChecks": 6,
@@ -9,5 +9,11 @@
   "navigationTiles": 9,
   "pwaManifest": true,
   "privacyPolicy": "/privacy/",
-  "digitalAssetLinks": "/.well-known/assetlinks.json"
+  "digitalAssetLinks": "/.well-known/assetlinks.json",
+  "themeModes": [
+    "system",
+    "light",
+    "dark"
+  ],
+  "edition": "Premium Pro & Dark Mode"
 }

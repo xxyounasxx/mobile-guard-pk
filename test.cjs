@@ -12,7 +12,7 @@ assert.equal(mg5Signals('apple','Android','Linux','Mali-G78').length,2);
 assert.deepEqual(mg5Signals('apple','iPhone','iPhone','Apple GPU'),[]);
 assert.equal(mg5Rate(1000000,1000),8);assert.equal(mg5Rate(0,1000),null);
 assert.ok(mg5SafeModel('Phone 123456789012345').includes('[redacted]'));
-assert.ok(html.includes('BY: XYOUNASX · V7.0-R3</small>'));assert.ok(html.includes('id="tax"'));
+assert.ok(html.includes('BY: XYOUNASX · V8.0</small>'));assert.ok(html.includes('id="tax"'));
 const cat=JSON.parse(html.match(/const catalog=(\{.*?\});\n/s)[1]);assert.equal(cat.records.length,896);
 console.log('V5 syntax, core calculations and catalog checks passed');
 
@@ -59,8 +59,8 @@ const navMarkup=html.match(/<nav class="nav" id="mg7MainNav"[\s\S]*?<\/nav>/)[0]
 assert.equal([...navMarkup.matchAll(/data-tab="([^"]+)"/g)].length,9);
 assert.equal(new Set([...navMarkup.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1])).size,9);
 assert.ok(navMarkup.includes('data-tab="cpid" aria-controls="mg6RiskGuide"'));
-const heroMarkup=html.slice(html.indexOf('<div class="hero">'),html.indexOf('<div class="mg7-home-status">'));
-for(const id of ['mg6TopInstall','mg7TrustPill','mg7HeroSearch','mg7HeroSearchForm'])assert.ok(heroMarkup.includes('id="'+id+'"'));
+const heroMarkup=html.slice(html.indexOf('<div class="hero">'),html.indexOf('<p id="mg6InstallStatus"'));
+for(const id of ['mg7TrustPill','mg7HeroSearch','mg7HeroSearchForm'])assert.ok(heroMarkup.includes('id="'+id+'"'));
 assert.ok(html.includes('id="mg7HeaderShare"')&&html.includes('id="mg7BackTop"'));
 assert.ok(home.includes("navigator.share(")&&home.includes("https://wa.me/?text="));
 assert.ok(home.includes("taxInput.dispatchEvent(new Event('input'")&&home.includes("show('tax')"));
@@ -74,5 +74,17 @@ console.log('V7 R2 home navigation, search, share, accessibility and layout chec
 
 const pwa=require('./pwa-audit.cjs');console.log('PWA release checks:',pwa.audit(__dirname));
 
-assert.ok(html.includes('Mobile Guard Pakistan · V7.0-R3 · BY: XYOUNASX'));
-assert.ok(fs.readFileSync('sw.js','utf8').includes("CACHE='mobile-guard-'+RELEASE+'-display2'"));
+assert.ok(html.includes('Mobile Guard Pakistan · V8.0 · BY: XYOUNASX'));
+assert.ok(fs.readFileSync('sw.js','utf8').includes("CACHE='mobile-guard-'+RELEASE"));
+
+const theme=require('./theme-v8.js'),premium=fs.readFileSync('premium-v8.css','utf8');
+assert.equal(theme.resolve('system',true),'dark');assert.equal(theme.resolve('system',false),'light');
+assert.equal(theme.resolve('dark',false),'dark');assert.equal(theme.resolve('light',true),'light');assert.equal(theme.normalize('bad'),'system');
+const head8=html.match(/<header>[\s\S]*?<\/header>/)[0],foot8=html.match(/<footer>[\s\S]*?<\/footer>/)[0];
+for(const id of ['mg8ThemeToggle','mg7HeaderShare','mg6TopInstall','lang'])assert.ok(head8.includes('id="'+id+'"'));
+assert.ok(!heroMarkup.includes('id="mg6TopInstall"'));assert.ok(!head8.includes('netState'));
+assert.ok(foot8.includes('data-i="disclaimer"')&&foot8.includes('id="netState"'));
+assert.equal([...navMarkup.matchAll(/class="mg8-tile-icon"/g)].length,9);assert.equal([...navMarkup.matchAll(/<svg\b/g)].length,9);
+assert.ok(premium.includes(':root[data-theme=dark]'));assert.ok(premium.includes('prefers-reduced-motion'));
+assert.ok(html.includes('content="8.0-r1"'));
+console.log('V8 premium layout and theme checks passed');
