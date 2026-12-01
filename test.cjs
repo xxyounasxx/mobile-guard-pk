@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const {MG5Tests,mg5Score,mg5Signals,mg5Rate,mg5SafeModel}=require('./lab-core-v5.js');
 const html=fs.readFileSync('index.html','utf8');
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1]);
-for(const p of ['lab-v5.js','lab-core-v5.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
+for(const p of ['lab-v5.js','lab-core-v5.js','product-core-v6.js','product-v6.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
 assert.equal(MG5Tests.length,14);assert.equal(mg5Score({}).score,null);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).score,50);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).coverage,14);
@@ -12,7 +12,7 @@ assert.equal(mg5Signals('apple','Android','Linux','Mali-G78').length,2);
 assert.deepEqual(mg5Signals('apple','iPhone','iPhone','Apple GPU'),[]);
 assert.equal(mg5Rate(1000000,1000),8);assert.equal(mg5Rate(0,1000),null);
 assert.ok(mg5SafeModel('Phone 123456789012345').includes('[redacted]'));
-assert.ok(html.includes('BY: XYOUNASX · V5.0'));assert.ok(html.includes('id="tax"'));
+assert.ok(html.includes('BY: XYOUNASX · V6.0'));assert.ok(html.includes('id="tax"'));
 const cat=JSON.parse(html.match(/const catalog=(\{.*?\});\n/s)[1]);assert.equal(cat.records.length,896);
 console.log('V5 syntax, core calculations and catalog checks passed');
 
@@ -21,3 +21,17 @@ assert.ok(external.length>0);
 for(const a of external){assert.ok(a[0].includes('target="_blank"'));assert.ok(a[0].includes('rel="noopener noreferrer"'));if(/\.gov\.pk(?:\/|$)/.test(a[1]))assert.ok(['https://pta.gov.pk','https://fbr.gov.pk','https://weboc.gov.pk','https://psw.gov.pk'].includes(a[1]));}
 assert.ok(html.includes('اگر سرکاری ویب سائٹ عارضی طور پر بند ہو تو مقامی سم سے *8484# ڈائل کر کے بھی رجسٹریشن کی جا سکتی ہے۔'));
 console.log('External links and helper note checks passed');
+
+const v6=require('./product-core-v6.js');
+assert.equal(v6.MG6_PICKS.length,5);
+assert.deepEqual(v6.mg6RiskSummary({0:'clear',1:'warning',2:'na'},6),{safe:1,warning:1,na:1,pending:3});
+assert.deepEqual(v6.mg6RiskSummary({},6),{safe:0,warning:0,na:0,pending:6});
+assert.ok(v6.mg6WhatsAppURL('Test',['IMEI 123456789012345'],'Estimate').startsWith('https://wa.me/?text='));
+assert.ok(!decodeURIComponent(v6.mg6WhatsAppURL('Test',['IMEI 123456789012345'],'Estimate')).includes('123456789012345'));
+assert.ok(decodeURIComponent(v6.mg6WhatsAppURL('Test',['اردو'],'Estimate')).includes(v6.MG6_URL));
+assert.ok(v6.mg6IsIOS('iPhone','iPhone',5));assert.ok(v6.mg6IsIOS('','MacIntel',5));assert.ok(!v6.mg6IsIOS('Android','Linux',5));
+assert.ok(v6.mg6CanEstimate('both',960,505,280,0,0,0));assert.ok(!v6.mg6CanEstimate('new','',505,280,0,0,0));assert.ok(!v6.mg6CanEstimate('both',960,505,0,0,0,0));
+for(const [brand,query] of v6.MG6_PICKS){const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');assert.ok(cat.records.some(r=>r.brand===brand&&query.split(/\s+/).every(q=>norm(r.brand+' '+r.model).includes(norm(q)))));}
+for(const id of ['mg6RiskGuide','mg6Picks','mg6TaxWA','mg6TotalWA','mg6InstallModal'])assert.ok(html.includes('id="'+id+'"'));
+assert.ok(html.includes('property="og:title"'));assert.ok(html.includes('property="og:description"'));assert.ok(html.includes('property="og:image"'));assert.ok(fs.readFileSync('lab-v5.js','utf8').includes("mg6LabWA"));
+console.log('V6 trust, privacy, search, sharing and metadata tests passed');

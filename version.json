@@ -1,6 +1,7 @@
 {
-  "version": "5.0",
-  "release": "5.0-r2",
+  "version": "6.0",
+  "release": "6.0-r1",
   "catalogRecords": 896,
-  "inspectionTests": 14
+  "inspectionTests": 14,
+  "riskChecks": 6
 }
