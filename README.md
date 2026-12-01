@@ -1,0 +1,29 @@
+# Mobile Guard Pakistan V2.0 — BY: XYOUNASX
+Unofficial client-side mobile web app. No backend, API key, analytics or live PTA lookup. Never store IMEI or SMS in this repository.
+
+## Netlify deployment
+1. Create a new PRIVATE GitHub repository named `mobile-guard-pk` (initialize with README).
+2. Upload the project files to the repository root; commit to `main`.
+3. In Netlify, select Add new project > Import an existing project > GitHub. Authorize access to this repository. Select `mobile-guard-pk` and branch `main`.
+4. The provided `netlify.toml` publishes the repository root; no build command or environment variables are required. Deploy. Netlify supplies the live URL.
+5. Alternatively, extract the ZIP and upload the release folder at https://app.netlify.com/drop (manual deploy, not connected to GitHub).
+
+A private repository does not automatically make a deployed site private. Configure Netlify access protection separately if required.
+
+## Deploy
+Upload the contents of this folder (index.html, manifest.json, sw.js and icons) to a GitHub repository root and enable Settings > Pages > Deploy from a branch > main / root, or upload to any HTTPS static host. Open the resulting URL; on iPhone Safari use Share > Add to Home Screen, on Android Chrome use Install app / Add to Home screen. Offline support begins after the first successful HTTPS visit and service worker caching. Official links and SMS need external connectivity. A local HTML file supports core calculations but local storage, SMS and file downloads depend on browser support. 
+
+## Rules and limitations
+- IMEI checksum validation is not official approval. Send each IMEI separately to 8484; paste the official response. Rule-based text interpretation is fallible and does not authenticate messages.
+- 60 days applies only if the official message permits it. Use first activation date. 120 days requires approved temporary registration, eligible visitor, one handset and relevant SIM conditions; use arrival date. Dates are estimates in Pakistan time. No automatic access to first activation or blocking dates.
+- Calendar reminders require importing the downloaded ICS and enabling calendar alerts. Not push notifications.
+- No live tax database, automated hardware diagnostics or screenshot OCR. Use official PSID and enter the confirmed tax; the checklist is manual. Phone OCR can extract screenshot text.
+- Local storage contains saved name/date/mode and language preference. IMEI and SMS are not persisted by app code. SMS handoff goes to the phone messaging app when requested. No government affiliation.
+
+Official references (checked 2026-12-01):
+https://fbr.gov.pk/mobile-devices-regularization-dirbs/51149/131261
+https://www.tipp.gov.pk/site/display/153
+https://www.fbr.gov.pk/fbr-to-facilitate-temporary-registration-of-overseas-pakistanis--foreigners--by-collaborating-with-/173441
+https://dirbs.pta.gov.pk/drs/auth/login
+
+V2 includes a privacy/data reset control, install guidance, SMS report copying, safer date validation, and deployment configuration.
