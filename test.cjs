@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const {MG5Tests,mg5Score,mg5Signals,mg5Rate,mg5SafeModel}=require('./lab-core-v5.js');
 const html=fs.readFileSync('index.html','utf8');
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1]);
-for(const p of ['lab-v5.js','lab-core-v5.js','product-core-v6.js','product-v6.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
+for(const p of ['lab-v5.js','lab-core-v5.js','product-core-v6.js','product-v6.js','buyer-core-v7.js','buyer-v7.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
 assert.equal(MG5Tests.length,14);assert.equal(mg5Score({}).score,null);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).score,50);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).coverage,14);
@@ -12,7 +12,7 @@ assert.equal(mg5Signals('apple','Android','Linux','Mali-G78').length,2);
 assert.deepEqual(mg5Signals('apple','iPhone','iPhone','Apple GPU'),[]);
 assert.equal(mg5Rate(1000000,1000),8);assert.equal(mg5Rate(0,1000),null);
 assert.ok(mg5SafeModel('Phone 123456789012345').includes('[redacted]'));
-assert.ok(html.includes('BY: XYOUNASX · V6.0'));assert.ok(html.includes('id="tax"'));
+assert.ok(html.includes('BY: XYOUNASX · V7.0'));assert.ok(html.includes('id="tax"'));
 const cat=JSON.parse(html.match(/const catalog=(\{.*?\});\n/s)[1]);assert.equal(cat.records.length,896);
 console.log('V5 syntax, core calculations and catalog checks passed');
 
@@ -35,3 +35,21 @@ for(const [brand,query] of v6.MG6_PICKS){const norm=s=>s.toLowerCase().replace(/
 for(const id of ['mg6RiskGuide','mg6Picks','mg6TaxWA','mg6TotalWA','mg6InstallModal'])assert.ok(html.includes('id="'+id+'"'));
 assert.ok(html.includes('property="og:title"'));assert.ok(html.includes('property="og:description"'));assert.ok(html.includes('property="og:image"'));assert.ok(fs.readFileSync('lab-v5.js','utf8').includes("mg6LabWA"));
 console.log('V6 trust, privacy, search, sharing and metadata tests passed');
+
+const v7=require('./buyer-core-v7.js');
+assert.deepEqual(v7.mg7Compare('100000','60000','180000'),{total:160000,approved:180000,saving:20000,winner:'nonpta'});
+assert.deepEqual(v7.mg7Compare('100000','90000','180000'),{total:190000,approved:180000,saving:10000,winner:'approved'});
+assert.equal(v7.mg7Compare(100,0,100).winner,'equal');
+assert.equal(v7.mg7Compare('',0,100),null);assert.equal(v7.mg7Compare(100,'',100),null);assert.equal(v7.mg7Compare(100,-1,100),null);assert.equal(v7.mg7Compare(Infinity,0,100),null);
+assert.equal(v7.mg7Compare(100.1,0.2,100.3).winner,'equal');
+assert.equal(v7.mg7Convert(75000,75),1000);assert.equal(v7.mg7Convert(75000,1),75000);assert.equal(v7.mg7Convert(0,75),0);assert.equal(v7.mg7Convert(75000,0),null);assert.equal(v7.mg7Convert(75000,''),null);
+assert.equal(Object.keys(v7.MG7_RATES).length,5);
+assert.equal(v7.mg7Voice([{lang:'en-US',localService:true}],'ur-PK'),null);
+assert.equal(v7.mg7Voice([{lang:'ur-PK',localService:false}],'ur-PK'),null);
+assert.equal(v7.mg7Voice([{lang:'ur-IN',localService:true},{lang:'ur-PK',localService:true}],'ur-PK').lang,'ur-PK');
+assert.ok(!v7.mg7SpeechText(['IMEI 123456789012345','نتیجہ']).includes('123456789012345'));
+for(const id of ['mg7Comparison','mg7FX','mg7ReadSpeech','mg7StopSpeech','emergency'])assert.ok(html.includes('id="'+id+'"'));
+assert.equal([...html.matchAll(/data-mg7-step="[1-4]"/g)].length,4);
+assert.ok(html.includes('https://android.com/find'));assert.ok(html.includes('https://icloud.com/find'));
+assert.ok(html.includes('window.MG7Buyer?.setTaxRows(fxRows)'));
+console.log('V7 buyer, currency, emergency and speech checks passed');

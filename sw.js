@@ -1,12 +1,12 @@
 'use strict';
-const CACHE='mobile-guard-v6-release-1';
+const CACHE='mobile-guard-v7-release-1';
 const ROOT=new URL('./',self.location.href).href;
 const HOME=new URL('index.html',ROOT).href;
-const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css'].map(p=>new URL(p,ROOT).href);
-async function isApp(response){return !!(response&&response.ok&&response.headers.get('content-type')?.includes('text/html')&&(await response.clone().text()).includes('BY: XYOUNASX · V6.0'));}
+const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css'].map(p=>new URL(p,ROOT).href);
+async function isApp(response){return !!(response&&response.ok&&response.headers.get('content-type')?.includes('text/html')&&(await response.clone().text()).includes('BY: XYOUNASX · V7.0'));}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(HOME,{cache:'reload'});
- if(!await isApp(response))throw Error('V6 application not available');
+ if(!await isApp(response))throw Error('V7 application not available');
  const c=await caches.open(CACHE);await c.put(HOME,response);await c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('mobile-guard-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
