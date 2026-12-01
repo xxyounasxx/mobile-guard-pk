@@ -1,6 +1,6 @@
 {
   "version": "8.0",
-  "release": "8.0-r1",
+  "release": "8.0-r2",
   "catalogRecords": 896,
   "inspectionTests": 14,
   "riskChecks": 6,
@@ -15,5 +15,11 @@
     "light",
     "dark"
   ],
-  "edition": "Premium Pro & Dark Mode"
+  "edition": "Premium Pro & Dark Mode",
+  "bottomNavigationTabs": 4,
+  "purchaseReceipt": true,
+  "structuredData": [
+    "SoftwareApplication",
+    "FAQPage"
+  ]
 }

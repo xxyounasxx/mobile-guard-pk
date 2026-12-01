@@ -77,3 +77,6 @@ Official references: https://developer.chrome.com/docs/android/trusted-web-activ
 
 ## V8.0 — Premium Pro & Dark Mode
 Compact four-control header, integrated hero search, footer disclaimer and connection status, subtle emergency strip, nine consistent SVG quick-jump tiles. Semantic theme tokens extend to all tools and privacy page. Theme follows the device until explicitly overridden; preference is stored locally and can be reset to system in the footer or through local data deletion. Existing calculation modules, external URLs, catalog and PWA association are unchanged. New CSS and theme script are precached. Run node test.cjs and node build-cloudflare.cjs.
+
+## V8.0 R2 — mobile navigation, receipt and SEO
+Four mobile-only bottom tabs use existing navigation, safe-area padding and semantic theme colors. Optional bilingual PNG receipt is generated in memory with Canvas, no persistent storage or server transmission; exported image contains entered names and is not proof of ownership or payment. Visible footer FAQ and matching SoftwareApplication/FAQPage JSON-LD describe the unofficial tools, without fabricated ratings. Google rich-result eligibility is not guaranteed. New assets included in offline cache. Run node test.cjs and node build-cloudflare.cjs.

@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {MG5Tests,mg5Score,mg5Signals,mg5Rate,mg5SafeModel}=require('./lab-core-v5.js');
 const html=fs.readFileSync('index.html','utf8');
-for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1]);
-for(const p of ['lab-v5.js','lab-core-v5.js','product-core-v6.js','product-v6.js','buyer-core-v7.js','buyer-v7.js','home-v7-r2.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
+for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[0].includes('type="application/ld+json"'))JSON.parse(m[1]);else if(m[1].trim())new vm.Script(m[1]);
+for(const p of ['lab-v5.js','lab-core-v5.js','product-core-v6.js','product-v6.js','buyer-core-v7.js','buyer-v7.js','home-v7-r2.js','finish-v8.js','theme-v8.js','sw.js','build-cloudflare.cjs'])new vm.Script(fs.readFileSync(p,'utf8'));
 assert.equal(MG5Tests.length,14);assert.equal(mg5Score({}).score,null);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).score,50);
 assert.equal(mg5Score({hardware:'pass',touch:'fail',pixels:'na'}).coverage,14);
@@ -86,5 +86,25 @@ assert.ok(!heroMarkup.includes('id="mg6TopInstall"'));assert.ok(!head8.includes(
 assert.ok(foot8.includes('data-i="disclaimer"')&&foot8.includes('id="netState"'));
 assert.equal([...navMarkup.matchAll(/class="mg8-tile-icon"/g)].length,9);assert.equal([...navMarkup.matchAll(/<svg\b/g)].length,9);
 assert.ok(premium.includes(':root[data-theme=dark]'));assert.ok(premium.includes('prefers-reduced-motion'));
-assert.ok(html.includes('content="8.0-r1"'));
+assert.ok(html.includes('content="8.0-r2"'));
 console.log('V8 premium layout and theme checks passed');
+
+const finish=require('./finish-v8.js'),finishCSS=fs.readFileSync('finish-v8.css','utf8');
+const purchase={seller:'علی',buyer:'Ahmed',model:'iPhone 15 Pro',price:'120000.50',date:'2026-12-02'};
+assert.deepEqual(finish.normalizeReceipt(purchase),{...purchase,price:120000.5});
+for(const [field,value,error] of [['seller','','fields'],['buyer','12345-1234567-1','sensitive'],['model','123456789012345','sensitive'],['price','0','price'],['price','-50','price'],['price','0.001','price'],['price','Infinity','price'],['date','2026-02-30','date']])assert.equal(finish.normalizeReceipt({...purchase,[field]:value}).error,error);
+assert.equal(finish.normalizeReceipt({...purchase,seller:'  علی  '}).seller,'علی');
+assert.equal(finish.tabFor('verify',true),'home');assert.equal(finish.tabFor('verify',false),'verify');assert.equal(finish.tabFor('tax',false),'tax');assert.equal(finish.tabFor('buy',false),'diagnostics');assert.equal(finish.tabFor('diagnostics',false),'diagnostics');assert.equal(finish.tabFor('emergency',false),null);
+const bottom=html.match(/<nav id="mg8BottomNav"[\s\S]*?<\/nav>/)[0];
+assert.deepEqual([...bottom.matchAll(/data-mg8-tab="([^"]+)"/g)].map(m=>m[1]),['home','verify','tax','diagnostics']);
+assert.ok(finishCSS.includes('env(safe-area-inset-bottom'));assert.ok(finishCSS.includes('body:has(#mg5Color:not([hidden]))'));assert.ok(finishCSS.includes('var(--surface)'));
+assert.ok(html.includes('id="mg8ReceiptForm"'));assert.ok(html.includes('window.MG8Finish?.clear()'));
+const jsonLD=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const appSchema=jsonLD['@graph'].find(s=>s['@type']==='SoftwareApplication'),faqSchema=jsonLD['@graph'].find(s=>s['@type']==='FAQPage');
+assert.equal(appSchema.offers.price,'0');assert.ok(!appSchema.aggregateRating&&!appSchema.review);assert.equal(faqSchema.mainEntity.length,3);
+for(const q of faqSchema.mainEntity){assert.ok(html.includes(q.name));assert.ok(html.includes(q.acceptedAnswer.text));}
+const drawCalls=[],ctx={fillRect(...a){drawCalls.push(a)},fillText(...a){drawCalls.push(a)},beginPath(){},moveTo(){},lineTo(){},quadraticCurveTo(){},closePath(){},fill(){},stroke(){}},canvas={getContext:()=>ctx};
+finish.renderReceipt(canvas,finish.normalizeReceipt(purchase),true);
+assert.equal(canvas.width,1080);assert.equal(canvas.height,1320);assert.ok(drawCalls.some(a=>a[0]==='علی'));assert.ok(drawCalls.some(a=>a[0]==='Ahmed'));assert.ok(drawCalls.some(a=>String(a[0]).includes('120,000.50')));
+assert.ok(!/\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/.test(fs.readFileSync('finish-v8.js','utf8')));
+console.log('V8 R2 receipt, navigation, privacy and structured data checks passed');
