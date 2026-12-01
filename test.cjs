@@ -71,3 +71,5 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length);
 for(const m of home.matchAll(/\bby\('([A-Za-z][A-Za-z0-9]+)'\)/g))assert.ok(ids.includes(m[1]),'Missing home ID: '+m[1]);
 console.log('V7 R2 home navigation, search, share, accessibility and layout checks passed');
+
+const pwa=require('./pwa-audit.cjs');console.log('PWA release checks:',pwa.audit(__dirname));

@@ -1,24 +1,44 @@
 {
   "name": "Mobile Guard Pakistan",
   "short_name": "Mobile Guard",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f3f6f4",
   "theme_color": "#073e35",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "description": "PTA tax estimates, phone inspection, buyer comparison, overseas currencies and stolen phone safety in Urdu and English.",
   "lang": "ur-PK",
-  "id": "./"
+  "id": "/",
+  "orientation": "portrait",
+  "categories": [
+    "utilities",
+    "finance"
+  ],
+  "dir": "rtl"
 }

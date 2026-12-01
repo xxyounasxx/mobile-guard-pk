@@ -1,10 +1,13 @@
 {
   "version": "7.0",
-  "release": "7.0-r2",
+  "release": "7.0-r3",
   "catalogRecords": 896,
   "inspectionTests": 14,
   "riskChecks": 6,
   "emergencySteps": 4,
   "currencies": 5,
-  "navigationTiles": 9
+  "navigationTiles": 9,
+  "pwaManifest": true,
+  "privacyPolicy": "/privacy/",
+  "digitalAssetLinks": "/.well-known/assetlinks.json"
 }
