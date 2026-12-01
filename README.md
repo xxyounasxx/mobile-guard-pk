@@ -31,3 +31,6 @@ V2 includes a privacy/data reset control, install guidance, SMS report copying, 
 
 ## V2.1 — 2026-12-01
 Added after-120-day guidance, dated third-party iPhone 15 family tax estimates, arrival-date eligibility warning and PSID instructions. Estimates are not official and do not guarantee passport eligibility. Commercial used-device valuations may not apply to personal baggage. Other models require official PSID confirmation.
+
+## V2.2
+Separate new/used comparison for the iPhone 15 family, official WeBOC/PSW lookup links, official valuation documents and manually entered PSID amount. Government lookup is external and no live tax API is available. Third-party estimates are conditional and use different assumptions.
