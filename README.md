@@ -27,3 +27,7 @@ https://www.fbr.gov.pk/fbr-to-facilitate-temporary-registration-of-overseas-paki
 https://dirbs.pta.gov.pk/drs/auth/login
 
 V2 includes a privacy/data reset control, install guidance, SMS report copying, safer date validation, and deployment configuration.
+
+
+## V2.1 — 2026-12-01
+Added after-120-day guidance, dated third-party iPhone 15 family tax estimates, arrival-date eligibility warning and PSID instructions. Estimates are not official and do not guarantee passport eligibility. Commercial used-device valuations may not apply to personal baggage. Other models require official PSID confirmation.
