@@ -43,3 +43,6 @@ Preserves 896 catalog records. Adds paginated search, type filter, same-model ma
 
 ## V4 deployment cache correction
 Network-first HTML and service worker updates bypass HTTP cache; only validated V4 HTML is cached for offline use. /version.json exposes the deployed build. Netlify must publish the main branch for these changes to take effect.
+
+## Cloudflare Workers static hosting
+Project: mobile-guard-pk; production branch: main; root: repository root. Build command: node build-cloudflare.cjs. Deploy command: npx wrangler deploy. The build copies only the six public assets into dist. Netlify remains supported independently.
