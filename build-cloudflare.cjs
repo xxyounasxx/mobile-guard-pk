@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=__dirname,out=path.join(root,'dist');
-const files=['index.html','sw.js','manifest.json','icon-192.png','icon-512.png','version.json','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css','_headers'];
+const files=['index.html','sw.js','manifest.json','icon-192.png','icon-512.png','version.json','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css','home-v7-r2.css','home-v7-r2.js','_headers'];
 for(const file of files)if(!fs.statSync(path.join(root,file)).isFile())throw Error('Missing asset: '+file);
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file));

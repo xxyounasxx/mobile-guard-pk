@@ -1,8 +1,8 @@
 'use strict';
-const CACHE='mobile-guard-v7-release-1';
+const CACHE='mobile-guard-v7-release-2';
 const ROOT=new URL('./',self.location.href).href;
 const HOME=new URL('index.html',ROOT).href;
-const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css'].map(p=>new URL(p,ROOT).href);
+const ASSETS=['manifest.json','icon-192.png','icon-512.png','lab-v5.css','lab-core-v5.js','lab-v5.js','product-core-v6.js','product-v6.js','product-v6.css','buyer-core-v7.js','buyer-v7.js','buyer-v7.css','home-v7-r2.css','home-v7-r2.js'].map(p=>new URL(p,ROOT).href);
 async function isApp(response){return !!(response&&response.ok&&response.headers.get('content-type')?.includes('text/html')&&(await response.clone().text()).includes('BY: XYOUNASX · V7.0'));}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(HOME,{cache:'reload'});

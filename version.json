@@ -1,9 +1,10 @@
 {
   "version": "7.0",
-  "release": "7.0-r1",
+  "release": "7.0-r2",
   "catalogRecords": 896,
   "inspectionTests": 14,
   "riskChecks": 6,
   "emergencySteps": 4,
-  "currencies": 5
+  "currencies": 5,
+  "navigationTiles": 9
 }

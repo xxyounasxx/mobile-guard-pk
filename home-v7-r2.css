@@ -1,0 +1,47 @@
+/* V7.0 R2: compact home and navigation. No calculator or diagnostic styles changed. */
+header{padding:10px max(12px,calc((100% - 920px)/2));gap:8px;min-height:60px}
+header .brand{gap:7px;min-width:0;flex:1}
+header .logo{width:32px;height:37px}
+header .brand strong{font-size:clamp(13px,3.7vw,19px);line-height:1.24;overflow-wrap:normal}
+header small{font-size:9px;letter-spacing:.5px;display:block}
+.mg7-header-actions{display:flex;gap:6px;align-items:center;flex:none}
+.mg7-header-actions .lang{min-height:44px;padding:5px 8px;font-size:12px;white-space:nowrap}
+.mg7-header-actions .mg7-share{display:inline-flex;gap:4px;align-items:center;background:#ffffff14}
+.mg7-header-actions svg{width:15px;height:15px;flex:none}
+#netState{padding:2px 8px;font-size:11px;line-height:1.5}
+main{padding:9px 12px max(82px,calc(env(safe-area-inset-bottom) + 72px))}
+.hero{padding:12px 13px 11px;border-radius:16px;margin:0 0 7px}
+.hero .tag{font-size:10px;padding:1px 8px;margin:0 0 3px}
+.hero h1{font-size:clamp(21px,5.2vw,30px);line-height:1.4;margin:0 0 2px}
+.hero p{font-size:12px;line-height:1.5}
+.mg7-hero-actions{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:7px}
+.mg7-trust{display:inline-block;font-size:11px;line-height:1.5;padding:5px 8px;border:1px solid #ffffff38;background:#ffffff14;border-radius:999px;color:#f0fff8}
+.hero #mg6TopInstall{flex:none;min-height:44px;border:1px solid #ffffff70;background:#fff;color:#075b49;border-radius:10px;padding:6px 10px;font-size:12px}
+.hero #mg6InstallStatus{color:#e0f6ef;font-size:12px;margin:4px 0 0}
+.hero #mg6InstallStatus:empty,.mg7-home-status:empty{display:none}
+.mg7-hero-search{display:flex;align-items:stretch;gap:6px;margin:7px 0 0}
+.hero .mg7-hero-search input{background:#fff;border:1px solid #d2eee2;color:#142e28;min-height:44px;padding:7px 10px;border-radius:10px;font-size:16px;flex:1;min-width:0}
+.hero .mg7-hero-search input::placeholder{font-size:12px;color:#526a64;opacity:1}
+.mg7-hero-search button{border:1px solid #ffffff80;background:#063e32;color:white;border-radius:10px;min-height:44px;padding:6px 11px;font-weight:650;display:inline-flex;align-items:center;gap:5px;font-size:13px;flex:none}
+.mg7-hero-search svg{width:17px;height:17px}
+.mg7-home-notice{margin:6px 0;padding:6px 9px;line-height:1.5;font-size:11px;border-radius:10px}
+.mg7-home-status{margin:4px 0;color:#526a64;font-size:12px}
+.mg7-home-status a{color:#075b49;font-weight:700}
+main>.mg7-emergency-btn{min-height:44px;margin:6px 0;font-size:13px;padding:6px 9px;border-radius:11px}
+.nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px;scroll-margin-top:12px}
+.nav button{min-width:0;min-height:54px;padding:5px 3px;border-radius:11px;font-size:12px;line-height:1.4;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.nav button span{font-size:19px;line-height:1.1}
+.nav button svg{display:block;width:20px;height:20px}
+.nav button b{font-weight:650;overflow-wrap:anywhere;max-width:100%}
+.nav button.active{border:1px solid #075b49;box-shadow:inset 0 0 0 1px #075b49;background:#dff5e9}
+.nav button[data-tab=cpid]:not(.active){color:#965711}
+.panel,#mg6RiskGuide,#mg7TaxSearchHeading{scroll-margin-top:14px}
+.mg7-jump-flash{animation:mg7-jump-ring .8s ease-out}
+@keyframes mg7-jump-ring{0%{outline:3px solid #73bb9f;outline-offset:2px}100%{outline:3px solid transparent;outline-offset:2px}}
+.mg7-back-top{position:fixed;inset-inline-end:max(12px,env(safe-area-inset-right));bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px));z-index:50;background:#075b49;color:#fff;border:1px solid #fff;border-radius:999px;min-height:44px;padding:8px 13px;font-size:12px;font-weight:650;box-shadow:0 4px 18px #073e3536;display:flex;gap:6px;align-items:center;cursor:pointer}
+.mg7-back-top[hidden]{display:none!important}
+body:has(dialog[open]) .mg7-back-top,body:has(#mg5Color:not([hidden])) .mg7-back-top{display:none!important}
+@media(min-width:650px){main{padding-inline:16px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nav button{min-height:65px;font-size:14px}.hero{padding:16px}.hero p{font-size:14px}.mg7-home-notice{font-size:13px}.mg7-trust{font-size:13px}}
+@media(max-width:350px){header .logo{width:26px;height:31px}.mg7-header-actions .lang{padding-inline:5px;font-size:11px}.mg7-header-actions svg{display:none}.hero .mg7-trust{font-size:10px}.hero #mg6TopInstall{padding-inline:7px}.nav button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mg7-jump-flash{animation:none}}
+@media print{.mg7-back-top,.mg7-home-status,.mg7-header-actions,.mg7-hero-search{display:none!important}main{padding-bottom:0}}
